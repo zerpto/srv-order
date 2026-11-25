@@ -1,0 +1,25 @@
+//! Request tests of the purchase orders, ported from the monolith.
+
+mod a_draft_can_be_edited;
+mod a_refused_submit_does_not_ask_iam;
+mod a_silent_peer_refuses_with_503;
+mod approval_decided_is_ignored_when_it_does_not_apply;
+mod approval_decided_moves_a_pending_order;
+mod approved_events;
+mod cancel_stops_an_order_nothing_was_received_against;
+mod close_ends_an_order_that_will_not_be_completed;
+mod create;
+mod create_and_get_a_draft_order;
+mod create_validates_input;
+mod decided;
+mod goods_receipt_posted_counts_what_arrived;
+mod goods_receipt_posted_tolerates_what_it_cannot_apply;
+mod list_filters_sorts_and_pages;
+mod order_body;
+mod permissions_and_tenant_isolation;
+mod set_status;
+mod submit_approves_a_draft_with_lines;
+mod submit_fails_closed_when_iam_is_unreachable;
+mod submit_records_an_approved_event;
+mod submit_waits_for_approval_when_a_rule_covers_the_order;
+mod the_same_idempotency_key_creates_one_order;

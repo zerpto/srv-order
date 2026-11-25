@@ -1,0 +1,21 @@
+//! Request tests of the sales orders, ported from the monolith.
+
+mod a_silent_peer_refuses_with_503;
+mod act;
+mod cancel_stops_an_order_before_delivery;
+mod concurrent_confirms_cannot_take_the_same_stock;
+mod confirm_and_cancel_honour_the_idempotency_key;
+mod confirm_needs_enough_stock_for_stocked_items;
+mod confirm_records_a_confirmed_event;
+mod create;
+mod create_and_get_a_draft_order;
+mod create_validates_the_input;
+mod delivery_posted_counts_what_left;
+mod invoice_events_count_what_was_billed;
+mod invoice_events_tolerate_what_they_cannot_apply;
+mod list_filters_sorts_and_pages;
+mod order_body;
+mod permissions_and_tenant_isolation;
+mod set_status;
+mod the_same_idempotency_key_creates_one_order;
+mod update_changes_a_draft_only;

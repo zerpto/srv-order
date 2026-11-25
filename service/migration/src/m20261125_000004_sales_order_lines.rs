@@ -1,0 +1,48 @@
+use sea_orm_migration::prelude::*;
+
+#[derive(DeriveMigrationName)]
+pub struct Migration;
+
+/// Order lines. `item_id` and `account_id` are other services' records: plain
+/// UUIDs with no foreign key.
+#[async_trait::async_trait]
+impl MigrationTrait for Migration {
+    async fn up(&self, m: &SchemaManager) -> Result<(), DbErr> {
+        let db = m.get_connection();
+        db.execute_unprepared(
+            "CREATE TABLE sales_order_lines (
+                created_at timestamptz NOT NULL DEFAULT now(),
+                updated_at timestamptz NOT NULL DEFAULT now(),
+                id uuid PRIMARY KEY,
+                tenant_id uuid NOT NULL,
+                sales_order_id uuid NOT NULL REFERENCES sales_orders(id) ON UPDATE CASCADE ON DELETE CASCADE,
+                position bigint NOT NULL,
+                item_id uuid NULL,
+                account_id uuid NOT NULL,
+                description varchar NOT NULL,
+                quantity numeric(19,2) NOT NULL,
+                unit_price numeric(19,2) NOT NULL,
+                line_subtotal numeric(19,2) NOT NULL,
+                line_tax numeric(19,2) NOT NULL,
+                line_total numeric(19,2) NOT NULL
+            )",
+        )
+        .await?;
+        db.execute_unprepared(
+            "CREATE INDEX idx_sales_order_lines_order ON sales_order_lines (sales_order_id, position)",
+        )
+        .await?;
+        db.execute_unprepared(
+            "CREATE INDEX idx_sales_order_lines_tenant_item ON sales_order_lines (tenant_id, item_id)",
+        )
+        .await?;
+        Ok(())
+    }
+
+    async fn down(&self, m: &SchemaManager) -> Result<(), DbErr> {
+        m.get_connection()
+            .execute_unprepared("DROP TABLE IF EXISTS sales_order_lines")
+            .await?;
+        Ok(())
+    }
+}
