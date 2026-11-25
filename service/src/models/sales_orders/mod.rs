@@ -1,0 +1,41 @@
+//! Sales orders: what the tenant agrees to sell its customers.
+
+mod active_model_behavior;
+mod apply;
+mod cancel;
+mod check_customer;
+mod checked_changes;
+mod checked_order;
+mod confirm;
+mod create;
+mod deliver;
+mod detail;
+mod details;
+mod filter;
+mod find_for_tenant;
+mod invoice;
+mod invoice_change;
+mod line_detail;
+mod list_for_tenant;
+mod lock;
+mod new_order;
+mod next_number;
+mod order_changes;
+mod order_error;
+mod owed;
+mod status;
+mod stock_check;
+mod store_lines;
+
+pub use super::_entities::sales_orders::{ActiveModel, Column, Entity, Model};
+pub use checked_changes::CheckedChanges;
+pub use checked_order::CheckedOrder;
+pub use detail::Detail;
+pub use filter::Filter;
+pub use invoice_change::InvoiceChange;
+pub use line_detail::LineDetail;
+pub use new_order::NewOrder;
+pub use order_changes::OrderChanges;
+pub use order_error::OrderError;
+pub use status::Status;
+pub use stock_check::StockCheck;
