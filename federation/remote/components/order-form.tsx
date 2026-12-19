@@ -3,6 +3,7 @@ import { ClipboardDocumentListIcon, ShoppingCartIcon } from "@heroicons/react/24
 import {
   Alert,
   Button,
+  DateField,
   DocAside,
   DocAsideSection,
   DocCard,
@@ -291,19 +292,17 @@ export function OrderForm({
           <DocAside title={tf.details}>
             <DocAsideSection title={tx.dates}>
               <div className="flex flex-col gap-3">
-                <TextField
+                <DateField
                   label={tf.orderDate}
-                  type="date"
                   error={errors.orderDate}
                   value={values.orderDate}
-                  onChange={(event) => set({ orderDate: event.target.value })}
+                  onChange={(orderDate) => set({ orderDate })}
                 />
-                <TextField
+                <DateField
                   label={tk.dueDate}
-                  type="date"
                   error={errors.dueDate}
                   value={values.dueDate}
-                  onChange={(event) => set({ dueDate: event.target.value })}
+                  onChange={(dueDate) => set({ dueDate })}
                 />
               </div>
             </DocAsideSection>
