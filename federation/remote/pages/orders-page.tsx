@@ -10,6 +10,7 @@ import {
   type Column,
   ComboboxField,
   DataTable,
+  DateField,
   EmptyState,
   PageContainer,
   PageHeader,
@@ -18,7 +19,6 @@ import {
   Section,
   Stat,
   SegmentedControl,
-  TextField,
   TextLink,
   useDebouncedValue,
 } from "@zerpto/ui";
@@ -332,20 +332,8 @@ function OrderList({ kind }: { kind: OrderKind }) {
                   />
                 </div>
               )}
-              <TextField
-                label={t.common.from}
-                type="date"
-                compact
-                value={from}
-                onChange={(event) => setFrom(event.target.value)}
-              />
-              <TextField
-                label={t.common.to}
-                type="date"
-                compact
-                value={to}
-                onChange={(event) => setTo(event.target.value)}
-              />
+              <DateField label={t.common.from} compact value={from} onChange={setFrom} />
+              <DateField label={t.common.to} compact value={to} onChange={setTo} />
             </div>
           }
           empty={
